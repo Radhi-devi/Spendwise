@@ -4,6 +4,15 @@
 
 SpendWise is a full-stack personal finance management platform built with a **React + Vite + Tailwind CSS** frontend and a modular monolithic **Django + Django REST Framework + PostgreSQL + Celery + Redis + Channels** backend.
 
+## Live Deployment
+
+- **Frontend (Netlify)**: https://spenwisetracker.netlify.app
+- **Backend API (Render)**: https://spendwise-api-hx50.onrender.com/api/v1/ ([Health Check](https://spendwise-api-hx50.onrender.com/api/health/))
+- **Interactive API Docs (Swagger UI)**: https://spendwise-api-hx50.onrender.com/api/docs/
+- **Database**: Managed **Neon PostgreSQL** (`aws-ap-southeast-1`)
+
+> *(Note: The Render free tier sleeps after 15 minutes of inactivity, so the first request after idle may take ~30–50 seconds to wake up.)*
+
 ## Key Capabilities
 
 - **JWT Authentication & Security**: Registration, login, logout (refresh token blacklisting), automatic token rotation & refresh, password reset flow, user profile & multi-account management, strict per-user data isolation, and scoped rate limiting.
