@@ -5,7 +5,10 @@ from urllib.parse import parse_qs, urlparse
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+# Load Neon / local env overrides if present without overriding real process env vars
+load_dotenv(BASE_DIR / ".env.local", override=False)
+load_dotenv(BASE_DIR.parent / ".env.local", override=False)
+load_dotenv(BASE_DIR / ".env", override=False)
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-insecure-secret-key-replace-in-prod")
 DEBUG = os.getenv("DEBUG", "False").lower() in ("true", "1", "yes")
@@ -75,11 +78,13 @@ ASGI_APPLICATION = "config.asgi.application"
 # Database configuration: DATABASE_URL (PaaS), PostgreSQL by default, or SQLite for isolated local runs
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 DB_ENGINE = os.getenv("DB_ENGINE", "postgresql").lower()
-if DATABASE_URL:
+if DATABASE_URL and DATABASE_URL.lower() not in ("none", "sqlite", "off"):
     parsed_db = urlparse(DATABASE_URL)
     db_options = {
         k: v[0] for k, v in parse_qs(parsed_db.query).items() if v
     }
+    if parsed_db.hostname and "neon.tech" in parsed_db.hostname:
+        db_options.setdefault("sslmode", "require")
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
