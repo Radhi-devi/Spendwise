@@ -9,7 +9,7 @@ SpendWise is a full-stack personal finance management platform built with a **Re
 - **Frontend (Netlify)**: https://spenwisetracker.netlify.app
 - **Backend API (Render)**: https://spendwise-api-hx50.onrender.com/api/v1/ ([Health Check](https://spendwise-api-hx50.onrender.com/api/health/))
 - **Interactive API Docs (Swagger UI)**: https://spendwise-api-hx50.onrender.com/api/docs/
-- **Database**: Managed **Neon PostgreSQL** (`aws-ap-southeast-1`)
+- **Database (Neon)**: [Neon PostgreSQL Console](https://console.neon.tech) (`aws-ap-southeast-1`)
 
 > *(Note: The Render free tier sleeps after 15 minutes of inactivity, so the first request after idle may take ~30–50 seconds to wake up.)*
 
