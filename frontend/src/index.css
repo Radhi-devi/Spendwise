@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy-primary: #0B1933;
+    --color-cream-bg: #FDFBF7;
+    --color-cream-surface: #F8F4EC;
+    --color-coral-accent: #F06449;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FDFBF7;
+    color: #0F172A;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white rounded-2xl border border-cream-200/80 shadow-card transition-all duration-200;
+  }
+  .card-surface-hover {
+    @apply card-surface hover:shadow-card-hover hover:border-cream-300;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-soft;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-coral-500 text-white font-semibold text-sm hover:bg-coral-600 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-soft;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cream-100 text-navy-900 font-semibold text-sm border border-cream-200 hover:bg-cream-200/70 transition-all disabled:opacity-50;
+  }
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-coral-500/25 focus:border-coral-500 transition-all;
+  }
+}
