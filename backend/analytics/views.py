@@ -1,10 +1,12 @@
 from datetime import date
+from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .health import calculate_financial_health
 from .insights import get_smart_insights
+from .nila import ask_nila
 from .reports import get_analytics_report
 from .services import get_dashboard_summary
 
@@ -79,4 +81,26 @@ class FinancialHealthScoreView(APIView):
     def get(self, request):
         ref_date = _parse_date(request.query_params.get("date"))
         data = calculate_financial_health(user=request.user, reference_date=ref_date)
+        return Response(data)
+
+
+class NilaChatView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        message = str(request.data.get("message", "")).strip()
+        if not message:
+            return Response(
+                {"detail": "Please enter a message for Nila."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if len(message) > 1000:
+            return Response(
+                {"detail": "Message must be 1000 characters or fewer."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        history = request.data.get("history", [])
+        if not isinstance(history, list):
+            history = []
+        data = ask_nila(user=request.user, message=message, history=history)
         return Response(data)

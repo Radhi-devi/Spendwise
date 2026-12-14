@@ -20,6 +20,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { BrandLogo } from '../components/ui/BrandLogo';
+import { NilaChatbot } from '../components/chat/NilaChatbot';
 
 const NAV_GROUPS = [
   {
@@ -206,6 +207,7 @@ export default function AppLayout({ unreadNotifications = 0 }) {
           <Outlet />
         </main>
       </div>
+      <NilaChatbot />
     </div>
   );
 }

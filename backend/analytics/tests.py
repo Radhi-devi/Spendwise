@@ -147,3 +147,12 @@ class TestDashboardAndReportsAnalytics:
         assert len(health_resp.data["pillars"]) == 4
         assert "safe_to_spend_daily" in health_resp.data
         assert "runway_months" in health_resp.data
+
+        nila_resp = api_client.post(
+            reverse("analytics-nila"),
+            {"message": "What is my financial health score?"},
+            format="json",
+        )
+        assert nila_resp.status_code == status.HTTP_200_OK
+        assert nila_resp.data["assistant"] == "Nila"
+        assert "Health Score" in nila_resp.data["reply"]
