@@ -14,16 +14,26 @@ SpendWise is a full-stack personal finance management platform built with a **Re
 
 > *(Note: The Render free tier sleeps after 15 minutes of inactivity, so the first request after idle may take ~30–50 seconds to wake up.)*
 
+## Tech Stack
+
+- **Frontend**: React, Vite, Tailwind CSS, React Router DOM, Axios, Recharts, Lucide React
+- **Backend**: Python, Django, Django REST Framework, Django SimpleJWT, Django Channels, Daphne (ASGI), Celery, WhiteNoise, `drf-spectacular` (OpenAPI/Swagger)
+- **Database**: PostgreSQL (`psycopg[binary]`) — *relational ACID transactions, exact `Decimal` precision, and database-level constraints (not NoSQL/MongoDB)*
+- **Testing & Tooling**: Pytest, `pytest-django`, Django Test Framework, Git & GitHub
+- **Hosting & Infrastructure**: Netlify (Frontend), Render + Docker (Backend ASGI), Neon (Managed Serverless PostgreSQL), Redis (Celery broker & Channels layer)
+
 ## Key Capabilities
 
+- **Financial Health Score & Runway**: Live 0–100 score across 4 pillars (Savings Rate, Budget Discipline, Cash Runway, Goal Momentum), plus **Safe-to-Spend Daily** allowance.
 - **JWT Authentication & Security**: Registration, login, logout (refresh token blacklisting), automatic token rotation & refresh, password reset flow, user profile & multi-account management, strict per-user data isolation, and scoped rate limiting.
 - **Unified Ledger (Income & Expenses)**: Atomic balance updates (`select_for_update`), system + custom categories, search, date/type/category filters, sorting, pagination, and formula-injection-safe CSV export.
 - **Interactive Dashboard**: Dynamic database-computed KPIs (Total Balance, Income, Expenses, Net Savings, Budget Utilization), Monthly vs. Yearly views, custom date ranges, Recharts visualizations, and recent activity.
 - **Budgets & Threshold Alerts**: Monthly and custom-period category/overall budgets with configurable alert thresholds (`75%`, `90%`, `100%`) and historical budget reports.
-- **Savings Goals**: Target amounts & dates, atomic contributions (optionally deducting from an account), progress percentage, remaining balance, and automatic completion status.
+- **Savings Goals & What-If Simulator**: Target amounts & dates, atomic contributions (optionally deducting from an account), interactive monthly pace simulator, progress percentage, and automatic completion status.
 - **Recurring Transactions**: Daily, weekly, monthly, and yearly rules processed by Celery Beat with pause/resume controls and database-level unique execution constraints to prevent duplicates.
 - **Analytics & Smart Insights**: Monthly/yearly comparisons, category rankings, savings rate trends, and an extensible rule-based insights engine (with clear non-advisory disclaimer).
 - **Real-Time Notifications**: Persistent notifications for budget alerts, savings milestones, recurring reminders, and monthly digests pushed over Django Channels WebSockets (`/ws/notifications/`).
+- **Admin Audit Trail (`UserActivityLog`)**: Immutable read-only history in Django Admin tracking `CREATE`, `UPDATE`, and `DELETE` events across user financial records.
 - **API Documentation**: Interactive OpenAPI / Swagger UI at `/api/docs/` and ReDoc at `/api/redoc/`.
 
 ## Quick Start (Docker Compose — PostgreSQL + Redis + Backend + Celery + Frontend)
