@@ -44,6 +44,7 @@ export const financeService = {
   // Analytics Reports & Smart Insights
   getAnalyticsReport: (params) => api.get('/analytics/reports/', { params }).then((r) => r.data),
   getSmartInsights: (params) => api.get('/analytics/insights/', { params }).then((r) => r.data),
+  getHealthScore: (params) => api.get('/analytics/health-score/', { params }).then((r) => r.data),
 
   // Notifications
   listNotifications: (params) => api.get('/notifications/', { params }).then((r) => r.data),

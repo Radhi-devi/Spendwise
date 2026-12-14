@@ -3,6 +3,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .health import calculate_financial_health
 from .insights import get_smart_insights
 from .reports import get_analytics_report
 from .services import get_dashboard_summary
@@ -69,4 +70,13 @@ class SmartInsightsView(APIView):
     def get(self, request):
         ref_date = _parse_date(request.query_params.get("date"))
         data = get_smart_insights(user=request.user, reference_date=ref_date)
+        return Response(data)
+
+
+class FinancialHealthScoreView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        ref_date = _parse_date(request.query_params.get("date"))
+        data = calculate_financial_health(user=request.user, reference_date=ref_date)
         return Response(data)

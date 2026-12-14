@@ -22,6 +22,7 @@ import {
   IncomeVsExpenseChart,
   SpendingTrendChart,
 } from '../components/charts/FinanceCharts';
+import { HealthScoreCard } from '../components/charts/HealthScoreCard';
 import { TransactionFormModal } from '../components/transactions/TransactionFormModal';
 
 const MONTHS = [
@@ -40,6 +41,7 @@ export default function DashboardPage() {
   const [customRange, setCustomRange] = useState({ start_date: '', end_date: '' });
 
   const [dashboard, setDashboard] = useState(null);
+  const [health, setHealth] = useState(null);
   const [accounts, setAccounts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -53,12 +55,14 @@ export default function DashboardPage() {
         params.start_date = customRange.start_date;
         params.end_date = customRange.end_date;
       }
-      const [dashData, acctData, catData] = await Promise.all([
+      const [dashData, healthData, acctData, catData] = await Promise.all([
         financeService.getDashboard(params),
+        financeService.getHealthScore(),
         authService.listAccounts({ page_size: 100 }),
         financeService.listCategories(),
       ]);
       setDashboard(dashData);
+      setHealth(healthData);
       setAccounts(acctData.results || acctData);
       setCategories(catData.results || catData);
     } catch (err) {
@@ -182,6 +186,9 @@ export default function DashboardPage() {
           </button>
         )}
       </div>
+
+      {/* SpendWise Financial Health Score & Safe-to-Spend */}
+      <HealthScoreCard health={health} currency={currency} />
 
       {/* KPI Row */}
       <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-4">

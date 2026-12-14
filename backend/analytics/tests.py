@@ -137,3 +137,13 @@ class TestDashboardAndReportsAnalytics:
         categories_found = {item["category"] for item in ins_resp.data["insights"]}
         assert "SUMMARY" in categories_found
         assert "CATEGORY_SPIKE" in categories_found
+
+        health_resp = api_client.get(
+            reverse("analytics-health-score"),
+            {"date": "2026-12-12"},
+        )
+        assert health_resp.status_code == status.HTTP_200_OK
+        assert 0 <= health_resp.data["score"] <= 100
+        assert len(health_resp.data["pillars"]) == 4
+        assert "safe_to_spend_daily" in health_resp.data
+        assert "runway_months" in health_resp.data

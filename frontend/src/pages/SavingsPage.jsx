@@ -26,6 +26,7 @@ export default function SavingsPage() {
   });
 
   const [contribGoal, setContribGoal] = useState(null);
+  const [simMonthly, setSimMonthly] = useState({});
   const [contribForm, setContribForm] = useState({
     account: '',
     amount: '',
@@ -223,6 +224,38 @@ export default function SavingsPage() {
                       </strong>
                     </p>
                   </div>
+
+                  {!g.is_completed && Number(g.remaining_amount) > 0 && (() => {
+                    const monthlyPace = simMonthly[g.id] ?? 200;
+                    const monthsNeeded = Math.ceil(Number(g.remaining_amount) / monthlyPace);
+                    const eta = new Date();
+                    eta.setMonth(eta.getMonth() + monthsNeeded);
+                    return (
+                      <div className="p-3 rounded-xl bg-cream-50 border border-cream-200 space-y-1.5">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-navy-900">
+                          <span>What-If Pace Simulator</span>
+                          <span className="font-mono text-coral-600">
+                            {formatCurrency(monthlyPace, g.currency || currency)}/mo
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min="25"
+                          max="2000"
+                          step="25"
+                          value={monthlyPace}
+                          onChange={(e) =>
+                            setSimMonthly((prev) => ({ ...prev, [g.id]: Number(e.target.value) }))
+                          }
+                          className="w-full accent-coral-500 cursor-pointer"
+                        />
+                        <p className="text-[11px] text-slate-500">
+                          Reaches 100% in <strong className="text-navy-900">{monthsNeeded} mo</strong>{' '}
+                          ({eta.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })})
+                        </p>
+                      </div>
+                    );
+                  })()}
 
                   {g.contributions?.length > 0 && (
                     <div className="pt-2 border-t border-cream-200/60">
