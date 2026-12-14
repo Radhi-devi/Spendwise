@@ -63,10 +63,11 @@ def _call_gemini_if_configured(message: str, context: dict, history: list) -> st
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 
     system_instruction = (
-        "You are Nila, the friendly, concise AI personal finance assistant inside SpendWise. "
-        "Answer using ONLY the user's real financial context JSON provided below. Never invent numbers. "
-        "Keep answers practical, encouraging, and concise (2-5 sentences or short bullets). "
-        "Do not present responses as guaranteed financial or investment advice.\n\n"
+        "You are Nila, the friendly, warm, concise AI assistant inside SpendWise. "
+        "For casual/conversational messages (like 'how are you', 'thank you', 'i love you', greetings), "
+        "reply naturally, warmly, and appropriately without forcing financial numbers. "
+        "For financial questions, answer using ONLY the user's real financial context JSON provided below and never invent numbers. "
+        "Keep answers concise (1-4 sentences) and do not present financial responses as guaranteed financial advice.\n\n"
         f"USER_FINANCIAL_CONTEXT:\n{json.dumps(context)}"
     )
 
@@ -111,6 +112,44 @@ def _rule_based_reply(message: str, ctx: dict) -> str:
     kpis = ctx["kpis"]
     health = ctx["health"]
     name = ctx["user_name"]
+
+    if any(p in q for p in ("how are you", "how r u", "how are u", "hows it going", "how's it going", "what's up", "whats up")):
+        return (
+            f"I'm doing great, thanks for asking, {name}! "
+            "Always energized and ready to help you track smarter and save more. How's your day going?"
+        )
+
+    if any(p in q for p in ("i love you", "love you", "love u", "you are awesome", "you're awesome", "best bot", "cute")):
+        return (
+            f"Aww, thank you, {name}! That's so sweet of you. "
+            "I'm always cheering for you and your financial goals!"
+        )
+
+    if any(p in q for p in ("thank you", "thanks", "thx", "ty")):
+        return (
+            f"You're very welcome, {name}! Anytime you want to check your spending, budgets, or savings goals, I'm right here."
+        )
+
+    if any(p in q for p in ("good morning", "good afternoon", "good evening", "good night")):
+        return (
+            f"A very {next(g for g in ('good morning', 'good afternoon', 'good evening', 'good night') if g in q)} to you, {name}! "
+            "Let me know if you'd like a quick look at your numbers or safe-to-spend allowance."
+        )
+
+    if any(p in q for p in ("bye", "goodbye", "see you", "cya")):
+        return f"See you soon, {name}! Keep up the great momentum."
+
+    if any(p in q for p in ("who made you", "who created you", "what is spendwise", "your name")):
+        return (
+            "I'm **Nila**, your built-in SpendWise assistant! I'm connected directly to your SpendWise ledger "
+            "to give you real-time insights on your Health Score, budgets, and savings goals."
+        )
+
+    if "joke" in q:
+        return (
+            "Why did the budget go to therapy? Because it had too many *unresolved expenses*! "
+            f"Good thing your Health Score is **{health['score']}/100**."
+        )
 
     if any(w in q for w in ("hello", "hi", "hey", "who are you", "help")):
         return (

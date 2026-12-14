@@ -156,3 +156,11 @@ class TestDashboardAndReportsAnalytics:
         assert nila_resp.status_code == status.HTTP_200_OK
         assert nila_resp.data["assistant"] == "Nila"
         assert "Health Score" in nila_resp.data["reply"]
+
+        casual_resp = api_client.post(
+            reverse("analytics-nila"),
+            {"message": "How are you?"},
+            format="json",
+        )
+        assert casual_resp.status_code == status.HTTP_200_OK
+        assert "doing great" in casual_resp.data["reply"].lower()
