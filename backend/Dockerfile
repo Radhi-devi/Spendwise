@@ -15,5 +15,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+RUN SECRET_KEY=build-only-placeholder DB_ENGINE=sqlite python manage.py collectstatic --noinput
+
 EXPOSE 8000
 CMD ["daphne", "-b", "0.0.0.0", "-p", "8000", "config.asgi:application"]
