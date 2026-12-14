@@ -69,9 +69,9 @@ export function NilaChatbot() {
   };
 
   return (
-    <div className="fixed bottom-16 right-5 z-50">
+    <div className="fixed bottom-20 right-4 md:bottom-16 md:right-5 z-50">
       {open ? (
-        <div className="w-[92vw] max-w-sm bg-white rounded-3xl border border-cream-200 shadow-card-hover overflow-hidden flex flex-col h-[500px] max-h-[75vh]">
+        <div className="w-[92vw] max-w-sm bg-white rounded-3xl border border-cream-200 shadow-card-hover overflow-hidden flex flex-col h-[500px] max-h-[70vh]">
           {/* Header */}
           <div className="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">

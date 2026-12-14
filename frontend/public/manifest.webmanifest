@@ -1,0 +1,19 @@
+{
+  "name": "SpendWise — Smart Personal Finance",
+  "short_name": "SpendWise",
+  "description": "Track Smarter. Spend Better. Save More.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDFBF7",
+  "theme_color": "#0B1933",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -159,7 +159,7 @@ export default function AppLayout({ unreadNotifications = 0 }) {
       )}
 
       {/* Main content area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col overflow-x-hidden">
         <header className="sticky top-0 z-20 h-16 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -203,10 +203,48 @@ export default function AppLayout({ unreadNotifications = 0 }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 pb-24 md:pb-8 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-cream-200 px-2 py-1.5 flex items-center justify-around shadow-card"
+        aria-label="Mobile navigation"
+      >
+        {[
+          { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/transactions', label: 'Ledger', icon: ListOrdered },
+          { to: '/budgets', label: 'Budgets', icon: Wallet },
+          { to: '/savings', label: 'Savings', icon: PiggyBank },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-colors ${
+                  isActive ? 'text-coral-500' : 'text-slate-500 hover:text-navy-900'
+                }`
+              }
+            >
+              <Icon className="w-5 h-5" />
+              <span>{item.label}</span>
+            </NavLink>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setSidebarOpen(true)}
+          className="flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-navy-900"
+        >
+          <Menu className="w-5 h-5" />
+          <span>More</span>
+        </button>
+      </nav>
+
       <NilaChatbot />
     </div>
   );
