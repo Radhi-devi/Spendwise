@@ -7,7 +7,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from accounts.models import Account, User, UserProfile
+from accounts.models import Account, User, UserActivityLog, UserProfile
 from accounts.services import register_user
 
 
@@ -187,3 +187,32 @@ class TestAccountsAndIsolation:
         user = user_factory(email="constraint@spendwise.dev")
         with pytest.raises(IntegrityError):
             UserProfile.objects.filter(user=user).update(monthly_income_goal=Decimal("-10.00"))
+
+    def test_activity_log_records_create_update_and_delete(self, api_client, user_factory):
+        user = user_factory(email="audit@spendwise.dev")
+        api_client.force_authenticate(user=user)
+
+        create_resp = api_client.post(
+            reverse("account-list"),
+            {"name": "Travel Wallet", "account_type": "CASH", "currency": "USD", "balance": "100.00"},
+            format="json",
+        )
+        assert create_resp.status_code == status.HTTP_201_CREATED
+        acct_id = create_resp.data["id"]
+
+        patch_resp = api_client.patch(
+            reverse("account-detail", args=[acct_id]),
+            {"name": "Vacation Wallet"},
+            format="json",
+        )
+        assert patch_resp.status_code == status.HTTP_200_OK
+
+        del_resp = api_client.delete(reverse("account-detail", args=[acct_id]))
+        assert del_resp.status_code == status.HTTP_204_NO_CONTENT
+
+        actions = list(
+            UserActivityLog.objects.filter(object_id=acct_id)
+            .order_by("created_at")
+            .values_list("action", flat=True)
+        )
+        assert actions == ["CREATE", "UPDATE", "DELETE"]
