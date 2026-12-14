@@ -8,11 +8,16 @@ SpendWise is a production-oriented, full-stack personal finance management platf
 
 ## Live Deployment
 
-- **Frontend (Netlify)**: https://spenwisetracker.netlify.app
+- **Frontend / Mobile PWA (Netlify)**: https://spenwisetracker.netlify.app
 - **Backend API (Render)**: https://spendwise-api-hx50.onrender.com/api/v1/ ([Health Check](https://spendwise-api-hx50.onrender.com/api/health/))
-- **Django Admin & Activity Audit**: https://spendwise-api-hx50.onrender.com/admin/
+- **Django Admin**: https://spendwise-api-hx50.onrender.com/admin/
+- **User Activity History (Admin Audit)**: https://spendwise-api-hx50.onrender.com/admin/accounts/useractivitylog/
 - **Interactive API Docs (Swagger UI)**: https://spendwise-api-hx50.onrender.com/api/docs/
 - **Database (Neon)**: [Neon PostgreSQL Console](https://console.neon.tech) (`aws-ap-southeast-1`)
+
+### Mobile App (PWA) Installation
+- **Android (Chrome)**: Open https://spenwisetracker.netlify.app → tap **⋮ Menu** → **Install app** (or **Add to Home screen**).
+- **iPhone (Safari)**: Open https://spenwisetracker.netlify.app → tap **Share** → **Add to Home Screen**.
 
 > *(Note: The Render free tier sleeps after 15 minutes of inactivity, so the first request after idle may take ~30–50 seconds to wake up.)*
 
